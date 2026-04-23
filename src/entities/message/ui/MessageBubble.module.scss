@@ -1,0 +1,129 @@
+.row {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  align-items: flex-start;
+
+  &.user { }
+  &.assistant { }
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-elev-2);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+
+  .user & { background: #28344a; color: #cfd9ee; }
+  .assistant & { background: #2a3a2d; color: #cfe9d4; }
+}
+
+.bubbleWrap { flex: 1; min-width: 0; }
+
+.bubble {
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--assistant-bubble);
+  word-break: break-word;
+
+  .user & { background: var(--user-bubble); }
+  .assistant & { background: transparent; padding-left: 0; padding-right: 0; }
+}
+
+.plain { white-space: pre-wrap; }
+
+.markdown {
+  h1, h2, h3 { margin: 0.8em 0 0.4em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.25em; }
+  h3 { font-size: 1.1em; }
+  p { margin: 0.4em 0; }
+  ul, ol { padding-left: 1.4em; margin: 0.4em 0; }
+  li { margin: 0.2em 0; }
+  blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 12px;
+    color: var(--fg-muted);
+    margin: 0.6em 0;
+  }
+  code {
+    background: #151923;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.92em;
+  }
+  pre {
+    background: #0d1017;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    overflow-x: auto;
+    margin: 0.6em 0;
+    code { background: transparent; padding: 0; font-size: 0.88em; }
+  }
+  table {
+    border-collapse: collapse;
+    margin: 0.6em 0;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 2px;
+  animation: blink 1s steps(2) infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.attachments {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.thumb {
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.file {
+  padding: 6px 10px;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  padding: 4px 0 0 0;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+
+  .row:hover & { opacity: 1; }
+}
