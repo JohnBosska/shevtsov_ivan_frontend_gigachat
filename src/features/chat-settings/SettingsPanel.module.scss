@@ -1,0 +1,30 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+
+  > span { color: var(--fg-muted); }
+
+  select, textarea, input[type='range'] {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  input[type='range'] { padding: 0; background: transparent; border: none; }
+}
